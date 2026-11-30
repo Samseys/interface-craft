@@ -1,0 +1,12 @@
+{
+  "name": "interface-craft",
+  "description": "Visual craft for product interfaces: a direction that comes from the product (with a roll to vary it), concrete hierarchy, colour, depth, state and motion values, a living list of generated-UI tells, and /design-deslop and /design-review.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "author": {
+    "name": "samseys",
+    "url": "https://github.com/samseys"
+  },
+  "repository": "https://github.com/samseys/interface-craft",
+  "homepage": "https://github.com/samseys/interface-craft"
+}

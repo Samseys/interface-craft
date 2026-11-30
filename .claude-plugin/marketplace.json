@@ -1,0 +1,20 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "interface-craft",
+  "owner": {
+    "name": "samseys"
+  },
+  "metadata": {
+    "description": "Visual craft for product interfaces in Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "interface-craft",
+      "source": "./",
+      "description": "Product UI craft: product-grounded direction, concrete values, a list of generated-UI tells, /design-deslop and /design-review.",
+      "version": "0.1.0",
+      "category": "design",
+      "tags": ["design", "ui", "design-system", "review", "anti-slop"]
+    }
+  ]
+}
