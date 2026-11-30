@@ -25,11 +25,13 @@ Two or three peers, the products people already use for this job, at their actua
 Where subagents exist, keep the looking cheap and the judging yours:
 
 1. Write a search plan for each sheet.
-2. Start one cheap subagent (Haiku) per line of the plan, all in one message. Each searches, then runs `node capture.mjs <url> <out-dir> [--image | --full]` ([capture.mjs](capture.mjs)) on its best four or five candidates, retrying with `--image`, a deeper page or a direct image link until the shot shows the thing. It returns one line per shot: path, URL, what it shows. The `blocked` flag is a hint; the screenshot decides. It does not judge quality.
-3. Tile the shots, `node capture.mjs --sheet research/bar.png <shots…>` and `research/conventions.png`, and look at both. Be ruthless with the bar: drop everything that isn't good, and search the galleries again rather than lower it.
+2. Start one cheap subagent (Haiku) per line of the plan, all in one message. Each searches, then runs `node <this skill's folder>/capture.mjs <url> <out-dir> [--image | --full]` ([capture.mjs](capture.mjs)) on its best four or five candidates, retrying with `--image`, a deeper page or a direct image link until the shot shows the thing. A subagent doesn't know this skill's folder, so write the script's full path and an absolute `<out-dir>` into its brief. It returns one line per shot: path, URL, what it shows. The `blocked` flag is a hint; the screenshot decides. It does not judge quality.
+3. Tile the shots, `node <this skill's folder>/capture.mjs --sheet research/bar.png <shots…>` and `research/conventions.png`, and look at both. Be ruthless with the bar: drop everything that isn't good, and search the galleries again rather than lower it.
 4. Under each kept reference write one line: what it does well that this product should learn.
 
 Without subagents, do the same yourself with a smaller set.
+
+`capture.mjs` needs Chrome and the `puppeteer-real-browser` package, installed globally (`npm install -g puppeteer-real-browser`) or in the project. Each run opens a visible Chrome window, so captures run one at a time.
 
 `capture.mjs` also returns measures (contrast, type sizes, colours, target sizes). Use them on your own build, against the floors in SKILL.md.
 

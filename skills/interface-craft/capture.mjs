@@ -12,10 +12,27 @@
 //       Tile local screenshots into one labelled contact sheet.
 //
 // Set CHROME_PATH to use a specific browser (passed via customConfig.chromePath).
-import { connect } from 'puppeteer-real-browser';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { createRequire } from 'node:module';
+import { execSync } from 'node:child_process';
+
+// An ESM import only searches node_modules above this file, and the skill folder has none,
+// so also look in the current project and in the global npm root.
+const loadConnect = async () => {
+  try { return (await import('puppeteer-real-browser')).connect; } catch (e) { if (e.code !== 'ERR_MODULE_NOT_FOUND') throw e; }
+  const paths = [process.cwd()];
+  try { paths.push(execSync('npm root -g', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()); } catch { /* npm not on PATH */ }
+  try {
+    const mod = await import(pathToFileURL(createRequire(import.meta.url).resolve('puppeteer-real-browser', { paths })).href);
+    return mod.connect || mod.default.connect;
+  } catch {
+    console.log(JSON.stringify({ error: 'puppeteer-real-browser is not installed: run npm install -g puppeteer-real-browser' }));
+    process.exit(1);
+  }
+};
+const connect = await loadConnect();
 
 const args = process.argv.slice(2);
 const flags = new Set(args.filter((a) => a.startsWith('--')));

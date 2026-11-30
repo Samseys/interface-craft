@@ -13,14 +13,14 @@ In a few lines: who uses it, the one thing they come for, the device, how long t
 
 ## 2. Inspirations
 
-Gather them as [references.md](references.md) says: a dozen beautiful things, chosen for craft, and a few peers for conventions only.
+Gather them as [references.md](references.md) says: beautiful things chosen for craft, and a few peers for conventions only.
 
 ## 3. Propose themes, then stop
 
 From what you gathered, propose **three or four themes**. Each is a different answer to how this product could look and feel, not three colourways of one layout. For each:
 
 - a name and one line on the idea, in the user's terms ("title cards: every story opens like an episode of a TV anime");
-- a moodboard of the three or four references that carry it: `node capture.mjs --sheet research/theme-<name>.png <shots…>`;
+- a moodboard of the three or four references that carry it: `node <this skill's folder>/capture.mjs --sheet research/theme-<name>.png <shots…>`;
 - what it would mean on this screen: type, colour, surfaces, imagery, the one thing that leads, in four or five lines.
 
 Show the moodboards and **wait for the user to choose**. They may pick one, mix two, or ask for others; don't build until they have. If nobody can answer (a non-interactive run), stop here and say so.
